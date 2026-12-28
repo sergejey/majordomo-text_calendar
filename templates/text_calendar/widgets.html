@@ -3,9 +3,9 @@
 
 <table class="table">
     <tr>
-        <td>Календарь:</td>
+        <td><#LANG_TEXT_CALENDAR_CALENDAR#>:</td>
         <td>
-            [#if CALENDAR_ID="0"#]<b>[#endif#]<a href="?type=<#TYPE#>&view_mode=<#VIEW_MODE#>">Все</a></b>
+            [#if CALENDAR_ID="0"#]<b>[#endif#]<a href="?type=<#TYPE#>&view_mode=<#VIEW_MODE#>"><#LANG_TEXT_CALENDAR_ALL#></a></b>
             [#begin CALENDARS#]
             |
             [#if ID="<#CALENDAR_ID#>"#]<b>[#endif#]
@@ -15,25 +15,25 @@
         </td>
     </tr>
     <tr>
-        <td>Тип виджета:</td>
+        <td><#LANG_TEXT_CALENDAR_WIDGET_TYPE#>:</td>
         <td>
-            [#if TYPE="summary"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=summary">Суммарный (7 дней)</a></b>
+            [#if TYPE="summary"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=summary"><#LANG_TEXT_CALENDAR_SUMMARY_7#></a></b>
             |
-            [#if TYPE="summary14"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=summary14">Суммарный (14 дней)</a></b>
+            [#if TYPE="summary14"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=summary14"><#LANG_TEXT_CALENDAR_SUMMARY_14#></a></b>
             |
-            [#if TYPE="this_week"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=this_week">Эта неделя</a></b>
+            [#if TYPE="this_week"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=this_week"><#LANG_TEXT_CALENDAR_THIS_WEEK#></a></b>
             |
-            [#if TYPE="next_week"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=next_week">Следующая неделя</a></b>
+            [#if TYPE="next_week"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=next_week"><#LANG_TEXT_CALENDAR_NEXT_WEEK#></a></b>
             |
-            [#if TYPE="today"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=today">Сегодня</a></b>
+            [#if TYPE="today"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=today"><#LANG_TEXT_CALENDAR_TODAY#></a></b>
             |
-            [#if TYPE="tomorrow"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=tomorrow">Завтра</a></b>
+            [#if TYPE="tomorrow"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=tomorrow"><#LANG_TEXT_CALENDAR_TOMORROW#></a></b>
             |
-            [#if TYPE="code"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=code">Код</a></b>
+            [#if TYPE="code"#]<b>[#endif#]<a href="?view_mode=<#VIEW_MODE#>&calendar_id=<#CALENDAR_ID#>&type=code"><#LANG_TEXT_CALENDAR_CODE#></a></b>
         </td>
     </tr>
     <tr>
-        <td>Код:</td>
+        <td><#LANG_TEXT_CALENDAR_CODE#>:</td>
         <td>
             [#if TYPE="summary"#]<pre>&#091#module name="text_calendar" type="summary" calendar_id="<#CALENDAR_ID#>"#&#093</pre>[#endif TYPE#]
             [#if TYPE="summary14"#]<pre>&#091#module name="text_calendar" type="summary" days="14" calendar_id="<#CALENDAR_ID#>"#&#093</pre>[#endif TYPE#]
@@ -59,7 +59,7 @@
         </td>
     </tr>
     <tr>
-        <td>Просмотр:</td>
+        <td><#LANG_TEXT_CALENDAR_PREVIEW#>:</td>
         <td>
             [#if TYPE="summary"#]
              [#module name="text_calendar" type="summary" calendar_id="<#CALENDAR_ID#>"#]
