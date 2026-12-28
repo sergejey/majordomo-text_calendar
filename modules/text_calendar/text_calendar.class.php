@@ -27,20 +27,70 @@ class text_calendar extends module
     function __construct()
     {
         $this->name = "text_calendar";
-        $this->title = "Text Calendar";
+        $this->title = $this->t('TEXT_CALENDAR_MODULE_TITLE', 'Text Calendar');
         $this->module_category = "<#LANG_SECTION_APPLICATIONS#>";
         $this->checkInstalled();
     }
 
     /**
-     * Localized module text with English fallback
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
      *
      * @access public
      */
     function t($key, $default = '')
     {
+        $this->loadLanguage();
         $name = 'LANG_' . $key;
-        return defined($name) ? constant($name) : $default;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
+    }
+
+    /**
+     * Short weekday labels for display. Event parsing uses its own fixed
+     * Russian abbreviations (see getEventsForDay()) and must not use these.
+     *
+     * @access public
+     */
+    function weekDayLabels()
+    {
+        return array(
+            $this->t('TEXT_CALENDAR_WEEK_SUN', 'Sun'),
+            $this->t('TEXT_CALENDAR_WEEK_MON', 'Mon'),
+            $this->t('TEXT_CALENDAR_WEEK_TUE', 'Tue'),
+            $this->t('TEXT_CALENDAR_WEEK_WED', 'Wed'),
+            $this->t('TEXT_CALENDAR_WEEK_THU', 'Thu'),
+            $this->t('TEXT_CALENDAR_WEEK_FRI', 'Fri'),
+            $this->t('TEXT_CALENDAR_WEEK_SAT', 'Sat'),
+        );
     }
 
     /**
@@ -206,6 +256,7 @@ class text_calendar extends module
         startMeasure('getEventsForDay');
         if (!$tm) $tm = time();
 
+        // Syntax tokens of the event format: keep Russian abbreviations independent of UI language.
         $week_days = array('Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб');
         $week_days_en = array(0 => "Sun", 1 => "Mon", 2 => "Tue", 3 => "Wed", 4 => "Thu", 5 => "Fri", 6 => "Sat");
 
@@ -394,7 +445,7 @@ class text_calendar extends module
     function usual(&$out)
     {
 
-        $week_days = array('Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб');
+        $week_days = $this->weekDayLabels();
 
         if (!$this->type) $this->type = 'summary';
 

@@ -3,7 +3,7 @@
 * @version 0.1 (wizard)
 */
 
-$week_days = array('Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб');
+$week_days = $this->weekDayLabels();
 $days = array();
 for ($i = 0; $i < 8; $i++) {
     $tm = time() + (($i - 1) * 24 * 60 * 60);

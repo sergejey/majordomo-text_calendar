@@ -17,7 +17,7 @@ $this->widget_types['chart'] = array(
     'PROPERTIES' => array(
         'calendar_id'=> array('DESCRIPTION' => $text_calendar_text('TEXT_CALENDAR_CALENDAR', 'Calendar'),
             '_CONFIG_TYPE'=>'select',
-            '_CONFIG_OPTIONS'=>function () {
+            '_CONFIG_OPTIONS'=>function () use ($text_calendar_text) {
                 $options = SQLSelect("SELECT ID as VALUE, TITLE FROM t_calendars ORDER BY TITLE");
                 $options[] = array('VALUE' => 0, 'TITLE' => $text_calendar_text('TEXT_CALENDAR_ALL', 'All'));
                 return $options;

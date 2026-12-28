@@ -43,15 +43,15 @@
             [#if TYPE="tomorrow"#]<pre>&#091#module name="text_calendar" type="tomorrow" calendar_id="<#CALENDAR_ID#>"#&#093</pre>[#endif TYPE#]
 [#if TYPE="code"#]
 <pre>
- // код получения списка на сегодня
+ // <#LANG_TEXT_CALENDAR_CODE_TODAY_LIST#>
  include_once(DIR_MODULES.'text_calendar/text_calendar.class.php';
  $text_calendar = new text_calendar();
  $now = time();
- $events = $text_calendar->getEvents([#CALENDAR_ID#], $now); // идентификатор календаря = [#CALENDAR_ID#], время = сейчас
- if (count($events)>0) {           // проверяем есть ли события на сегодня
+ $events = $text_calendar->getEvents([#CALENDAR_ID#], $now); // <#LANG_TEXT_CALENDAR_CODE_CALENDAR_ID#> = [#CALENDAR_ID#], <#LANG_TEXT_CALENDAR_CODE_TIME_NOW#>
+ if (count($events)>0) {           // <#LANG_TEXT_CALENDAR_CODE_CHECK_TODAY#>
   for($i=0;$i&lt;count($events);$i++) {
-     $event_details = $events[$i]; // название события
-     say($event_details);          // действие с событием
+     $event_details = $events[$i]; // <#LANG_TEXT_CALENDAR_CODE_EVENT_TITLE#>
+     say($event_details);          // <#LANG_TEXT_CALENDAR_CODE_EVENT_ACTION#>
   }
  }
 </pre>
