@@ -3,7 +3,7 @@
 * @version 0.1 (wizard)
 */
 
-$week_days = array('Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб');
+$week_days = $this->weekDayLabels();
 $days = array();
 for ($i = 0; $i < 8; $i++) {
     $tm = time() + (($i - 1) * 24 * 60 * 60);
@@ -11,14 +11,14 @@ for ($i = 0; $i < 8; $i++) {
     $day['TITLE'].=' - '.$week_days[date('w',$tm)];
 
     if (date('d.m.Y')==date('d.m.Y',$tm)) {
-        $day['TITLE'].=' (сегодня)';
+        $day['TITLE'].=' ' . $this->t('TEXT_CALENDAR_TODAY_SUFFIX', '(today)');
         $day['TODAY']=1;
     }
     if (date('d.m.Y',time()-24*60*60)==date('d.m.Y',$tm)) {
-        $day['TITLE'].=' (вчера)';
+        $day['TITLE'].=' ' . $this->t('TEXT_CALENDAR_YESTERDAY_SUFFIX', '(yesterday)');
     }
     if (date('d.m.Y',time()+24*60*60)==date('d.m.Y',$tm)) {
-        $day['TITLE'].=' (завтра)';
+        $day['TITLE'].=' ' . $this->t('TEXT_CALENDAR_TOMORROW_SUFFIX', '(tomorrow)');
     }
     $days[]=$day;
 }
